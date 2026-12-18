@@ -285,7 +285,7 @@ fn sidebar_item(
             None,
         ),
         SidebarRow::Category { id, title } => (
-            "▾",
+            if app.folded_categories.contains(id) { "▸" } else { "▾" },
             util::truncate(title, width.saturating_sub(8)),
             pal.heading(),
             Some(app.category_unread(*id)),
