@@ -2609,6 +2609,12 @@ impl App {
                     ),
                 );
             }
+
+			if self.config.fold_categories {
+				self.folded_categories
+					.extend(self.categories.iter()
+							.map(|category| category.id));
+			}
         }
 
         let new_feed = self
